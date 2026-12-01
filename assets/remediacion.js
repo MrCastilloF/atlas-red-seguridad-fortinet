@@ -14,6 +14,7 @@
 
   const dialogo = $("#remediacion");
   const abrir = $("#abrir-remediacion");
+  const disparadores = $$("[data-abrir-remediacion]");
   const cerrar = $("#cerrar-remediacion");
   const lista = $("#remediacion-lista");
   const contador = $("#remediacion-contador");
@@ -161,10 +162,10 @@
   function ocultar() {
     dialogo.hidden = true;
     document.body.classList.remove("con-remediacion");
-    abrir.focus();
+    (disparadores[0] || abrir)?.focus?.();
   }
 
-  abrir?.addEventListener("click", mostrar);
+  disparadores.forEach((b) => b.addEventListener("click", mostrar));
   cerrar?.addEventListener("click", ocultar);
   botonTodo?.addEventListener("click", ejecutarTodo);
   dialogo?.addEventListener("click", (e) => {

@@ -62,7 +62,7 @@
     <a href="#riesgos">Riesgos</a>
     <a href="#acerca">Acerca de</a>
   </nav>
-  <button class="btn-issues" type="button" id="abrir-remediacion" aria-haspopup="dialog" aria-controls="remediacion">
+  <button class="btn-issues" type="button" id="abrir-remediacion" data-abrir-remediacion aria-haspopup="dialog" aria-controls="remediacion">
     <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M12 3l7.5 3.2v6c0 4.6-3.1 7.8-7.5 9.3-4.4-1.5-7.5-4.7-7.5-9.3v-6z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     <span>Resolver issues</span>
   </button>
@@ -192,6 +192,12 @@
         <p class="seccion-lead">
           No son fallas de configuración: son decisiones de alcance que la topología deja a la vista.
           Púlsalos para ubicar el equipo relacionado en el mapa.
+        </p>
+        <p class="riesgos-accion">
+          <button class="btn primario" type="button" data-abrir-remediacion>
+            Resolver los cinco riesgos
+          </button>
+          <span class="riesgos-accion-nota">Acción, solución y elementos obligatorios de cada uno.</span>
         </p>
       </header>
       <div class="riesgos" id="riesgos-lista"></div>
