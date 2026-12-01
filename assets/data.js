@@ -182,7 +182,7 @@ const RIESGOS = [
   {
     id: "R3", titulo: "Registro sin analizador central",
     texto: "El BOM no incluye un analizador de registros: la retención queda en el propio firewall.",
-    nodos: [],
+    nodos: ["fw1"],
   },
   {
     id: "R4", titulo: "Cinco inyectores para once AP",
@@ -220,7 +220,103 @@ const FILTROS = [
   { id: "perimetro", nombre: "Perímetro", nodos: ["isp", "internet", "fortiguard", "forticloud", "fw1", "fw2"] },
   { id: "nucleo", nombre: "Núcleo", nodos: ["fw1", "fw2", "core1", "core2"] },
   { id: "acceso", nombre: "Acceso y Wi-Fi", nodos: ["core1", "core2", "sw_poe", "sw_acc", "usuarios", "ap243", "ap231"] },
-  { id: "riesgos", nombre: "Riesgos", nodos: ["isp", "sw_acc", "sw_poe", "ap243"] },
+  { id: "riesgos", nombre: "Riesgos", nodos: ["isp", "fw1", "sw_acc", "sw_poe", "ap243"] },
 ];
+
+/* Remediation plan: same five risks, with the action and the mandatory elements.
+   Source: BOM (16 lines) and the topology diagram (4 zones, 13 nodes). */
+const REMEDIACION = [
+  {
+    id: "R1",
+    titulo: "Un solo proveedor de Internet",
+    causa: "El enlace del ISP no tiene respaldo: su caída deja el sitio sin salida y sin VPN.",
+    impacto: "Alto",
+    prioridad: "Alta",
+    accion: "Contratar un segundo enlace WAN con otro proveedor y publicarlo en el FortiGate como miembro alterno de la ruta por defecto, con health-check y conmutación automática.",
+    solucion: "Dos rutas activas: si la primaria cae, el tráfico sale por la secundaria sin intervención manual y regresa sola al restablecerse.",
+    elementos: [
+      "Segundo enlace WAN (proveedor distinto, IP pública y bloque de direcciones)",
+      "Interfaz y política de SD-WAN o rutas estáticas con health-check en el FortiGate",
+      "Monitoreo del estado de ambos enlaces",
+      "Modelo y SKU del segundo enlace: por confirmar"
+    ],
+    criterio: "Prueba de caída del enlace primario: el sitio sigue navegando y la VPN se restablece sin tocar el equipo.",
+    nodos: ["isp"],
+    chip: "2.º enlace WAN"
+  },
+  {
+    id: "R2",
+    titulo: "Acceso sin NAC ni 802.1X",
+    causa: "El acceso de usuarios no tiene control de identidad; la segmentación depende de la VLAN y del puerto.",
+    impacto: "Medio",
+    prioridad: "Media",
+    accion: "Habilitar 802.1X en los puertos de acceso con un servidor de identidad (RADIUS) y perfilar el acceso por usuario o dispositivo; el puerto sin autenticar queda en una VLAN de cuarentena.",
+    solucion: "Cada puerto pide identidad antes de dar red: lo que no se autentica no llega a la VLAN de usuarios.",
+    elementos: [
+      "Servidor RADIUS o FortiAuthenticator (modelo por confirmar)",
+      "802.1X configurado en los FortiSwitch 124F y 124G-FPOE",
+      "VLAN de cuarentena y política de excepción para impresoras y equipos sin cliente",
+      "Inventario de dispositivos del sitio"
+    ],
+    criterio: "Un equipo sin credenciales no obtiene dirección en la VLAN 10 y cae en cuarentena.",
+    nodos: ["sw_acc"],
+    chip: "802.1X + NAC"
+  },
+  {
+    id: "R3",
+    titulo: "Registro sin analizador central",
+    causa: "El BOM no incluye un analizador: la retención de registros queda en el propio firewall.",
+    impacto: "Medio",
+    prioridad: "Media",
+    accion: "Definir destino y retención de registros y añadir un colector central: FortiAnalyzer para los equipos Fortinet, o syslog externo si el cliente ya tiene plataforma.",
+    solucion: "Los registros del perímetro, el núcleo y el acceso se concentran en un solo destino con retención definida y consulta por evento.",
+    elementos: [
+      "FortiAnalyzer (familia; modelo y SKU por confirmar) o servidor syslog del cliente",
+      "Política de retención acordada con el cliente (plazo por confirmar)",
+      "Registro habilitado en FortiGate y en los FortiSwitch",
+      "Sincronización de hora (NTP) en todos los equipos"
+    ],
+    criterio: "Se consulta una sesión de una fecha anterior desde un único destino y coincide con el registro del equipo.",
+    nodos: ["fw1"],
+    chip: "Registro central"
+  },
+  {
+    id: "R4",
+    titulo: "Cinco inyectores para once AP",
+    causa: "El BOM trae 2 GPI-130 y 3 GPI-145; los demás puntos de acceso tendrían que tomar PoE del conmutador.",
+    impacto: "Bajo",
+    prioridad: "Baja",
+    accion: "Confirmar en el levantamiento qué AP quedan lejos de un puerto PoE y completar la lista: seis inyectores adicionales, o declarar por escrito que el resto se alimenta del 124G-FPOE.",
+    solucion: "Cada punto de acceso tiene una fuente definida y documentada: por inyector o por puerto PoE del switch.",
+    elementos: [
+      "Conteo definitivo de AP por ubicación",
+      "Inyectores adicionales GPI-130 o GPI-145 según el puerto del AP (cantidad por confirmar)",
+      "Cálculo de carga PoE del 124G-FPOE",
+      "Acta con la decisión de alimentación por AP"
+    ],
+    criterio: "Los once AP encienden con su fuente declarada y la carga PoE del switch queda dentro de su presupuesto.",
+    nodos: ["sw_poe"],
+    chip: "Fuente por AP"
+  },
+  {
+    id: "R5",
+    titulo: "Banda de 6 GHz sujeta a regulación",
+    causa: "La operación en 6 GHz depende de la aprobación regulatoria local del sitio.",
+    impacto: "Bajo",
+    prioridad: "Baja",
+    accion: "Verificar la habilitación de 6 GHz para la ubicación del sitio y dejar el perfil de radio preparado para activarla cuando esté aprobada.",
+    solucion: "El diseño Wi-Fi 7 no depende de 6 GHz para operar: si la banda no está habilitada, los AP siguen dando servicio en 2,4 y 5 GHz.",
+    elementos: [
+      "Confirmación regulatoria para la ubicación (por confirmar)",
+      "Perfil de radio con 6 GHz deshabilitado por defecto",
+      "Plan de canales para 2,4 y 5 GHz",
+      "Prueba de cobertura en sitio"
+    ],
+    criterio: "Los AP operan con el perfil aprobado y la cobertura se valida con medición en las áreas críticas.",
+    nodos: ["ap243"],
+    chip: "6 GHz validado"
+  }
+];
+
 /* Exportación global: la demo funciona también abriendo index.html sin servidor. */
-window.ATLAS = { META, ZONAS, NODOS, ENLACES, TIPOS_ENLACE, RIESGOS, BOM, FILTROS };
+window.ATLAS = { META, ZONAS, NODOS, ENLACES, TIPOS_ENLACE, RIESGOS, BOM, FILTROS, REMEDIACION };

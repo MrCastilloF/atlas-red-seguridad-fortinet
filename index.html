@@ -62,6 +62,10 @@
     <a href="#riesgos">Riesgos</a>
     <a href="#acerca">Acerca de</a>
   </nav>
+  <button class="btn-issues" type="button" id="abrir-remediacion" aria-haspopup="dialog" aria-controls="remediacion">
+    <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M12 3l7.5 3.2v6c0 4.6-3.1 7.8-7.5 9.3-4.4-1.5-7.5-4.7-7.5-9.3v-6z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>Resolver issues</span>
+  </button>
   <a class="gh" href="https://github.com/MrCastilloF/atlas-red-seguridad-fortinet" target="_blank" rel="noopener" aria-label="Repositorio en GitHub">
     <svg viewBox="0 0 16 16" aria-hidden="true" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
   </a>
@@ -248,7 +252,41 @@
 
 <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
 
+<div class="remediacion" id="remediacion" role="dialog" aria-modal="true" aria-labelledby="remediacion-titulo" hidden>
+  <div class="remediacion-panel">
+    <header class="remediacion-cabeza">
+      <div>
+        <p class="remediacion-eyebrow">Plan de remediación · 5 riesgos declarados</p>
+        <h2 id="remediacion-titulo">Resolver issues</h2>
+        <p class="remediacion-sub">Cada ejecución aplica la mitigación, deja la acción registrada y sella el equipo afectado en el mapa.</p>
+      </div>
+      <div class="remediacion-acciones">
+        <span class="remediacion-contador" id="remediacion-contador">0 / 5 resueltos</span>
+        <button class="btn primario" type="button" id="remediacion-todo">Ejecutar todo</button>
+        <button class="remediacion-cerrar" type="button" id="cerrar-remediacion" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="remediacion-contexto">
+      <h3>Contexto</h3>
+      <p>Los cinco riesgos no son fallas de configuración: son huecos de alcance entre lo que el BOM cotiza (16 líneas) y lo que la topología declara (4 zonas, 13 nodos, 13 enlaces). Se priorizan por impacto en el servicio: <b>R1</b> deja el sitio sin salida; <b>R2</b> y <b>R3</b> quitan identidad y evidencia; <b>R4</b> y <b>R5</b> degradan la puesta en marcha.</p>
+      <p class="remediacion-nota">Ejecución simulada: la demo no se conecta a ningún equipo. Los elementos marcados «por confirmar» requieren decisión del cliente.</p>
+    </div>
+
+    <div class="remediacion-cuerpo">
+      <div class="remediacion-lista" id="remediacion-lista"></div>
+      <aside class="remediacion-bitacora-caja">
+        <h3>Acciones ejecutadas</h3>
+        <ol class="remediacion-bitacora" id="remediacion-bitacora"></ol>
+      </aside>
+    </div>
+  </div>
+</div>
+
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/remediacion.js"></script>
 </body>
 </html>

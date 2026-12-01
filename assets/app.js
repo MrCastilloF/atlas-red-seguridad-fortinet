@@ -543,8 +543,10 @@
       const card = document.createElement("button");
       card.type = "button";
       card.className = "riesgo-card";
+      card.dataset.riesgo = r.id;
       card.innerHTML = `
         <span class="riesgo-id">${r.id}</span>
+        <span class="riesgo-estado" data-estado="abierto">Abierto</span>
         <h3>${r.titulo}</h3>
         <p>${r.texto}</p>
         <span class="ver">${r.nodos.length ? "Ver el equipo en el mapa →" : "Sin equipo asociado en el mapa"}</span>`;
