@@ -123,7 +123,7 @@
       const a = nodoPorId.get(e.de);
       const b = nodoPorId.get(e.a);
       const { d, mx, my } = curva(a, b);
-      const color = COLOR_ENLACE[e.tipo] || "#8ea0b8";
+      const color = COLOR_ENLACE[e.tipo] || "#7b8ca3";
       const g = svg("g", { class: "enlace-g", "data-enlace": i, style: `color:${color}` });
 
       const base = svg("path", { class: "enlace", d, "data-de": e.de, "data-a": e.a });

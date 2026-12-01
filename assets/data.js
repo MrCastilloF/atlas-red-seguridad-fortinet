@@ -17,28 +17,28 @@ const ZONAS = [
     id: "zn_int",
     nombre: "Internet y servicios en nube",
     corto: "Internet",
-    color: "#4f8cff",
+    color: "#2563d8",
     x: 40, y: 36, w: 1200, h: 128,
   },
   {
     id: "zn_per",
     nombre: "Perímetro",
     corto: "Perímetro",
-    color: "#ff8a5c",
+    color: "#b4501c",
     x: 260, y: 188, w: 690, h: 112,
   },
   {
     id: "zn_nuc",
     nombre: "Núcleo",
     corto: "Núcleo",
-    color: "#a78bfa",
+    color: "#7a55d6",
     x: 300, y: 324, w: 630, h: 112,
   },
   {
     id: "zn_lan",
     nombre: "LAN y Wi-Fi",
     corto: "LAN y Wi-Fi",
-    color: "#2fd3a4",
+    color: "#0b7d70",
     x: 170, y: 460, w: 900, h: 330,
   },
 ];
@@ -161,11 +161,11 @@ const ENLACES = [
 ];
 
 const TIPOS_ENLACE = {
-  wan: { nombre: "WAN / ISP", color: "#ff8a5c" },
-  internet: { nombre: "Salida a Internet", color: "#4f8cff" },
-  trunk: { nombre: "Troncal / FortiLink", color: "#a78bfa" },
-  nube: { nombre: "Servicio en nube", color: "#64d8ff" },
-  lan: { nombre: "Acceso / PoE", color: "#2fd3a4" },
+  wan: { nombre: "WAN / ISP", color: "#b4501c" },
+  internet: { nombre: "Salida a Internet", color: "#2563d8" },
+  trunk: { nombre: "Troncal / FortiLink", color: "#7a55d6" },
+  nube: { nombre: "Servicio en nube", color: "#0f8fc0" },
+  lan: { nombre: "Acceso / PoE", color: "#0b7d70" },
 };
 
 const RIESGOS = [

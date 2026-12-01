@@ -37,7 +37,7 @@ Todo dato que no está en esas fuentes se omitió. No hay métricas de desempeñ
 .
 ├─ index.html            estructura y símbolos SVG de los iconos
 ├─ assets/
-│  ├─ styles.css         diseño completo (tema oscuro, responsive, accesibilidad)
+│  ├─ styles.css         diseño completo (tema claro, responsive, accesibilidad)
 │  ├─ data.js            modelo: zonas, nodos, enlaces, riesgos y BOM
 │  └─ app.js             render del mapa, panel, filtros, tooltips y tabla
 ├─ README.md
